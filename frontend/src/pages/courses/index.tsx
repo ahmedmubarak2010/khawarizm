@@ -135,7 +135,7 @@ function CoursesPage() {
                   </li>
                 );
               })}
-            </ol>       </ol>
+            </ol>
           )}
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3 text-sm leading-6 text-muted">
