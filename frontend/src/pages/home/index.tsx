@@ -7,10 +7,9 @@ import { Cta } from "./sections/cta";
 import { Hero } from "./sections/hero";
 import { Services } from "./sections/services";
 import { Stats } from "./sections/stats";
-import { Testimonials } from "./sections/testimonials";
 import { Works } from "./sections/works";
 
-/** Home: hero → about → stats → services/works/courses → course testimonials → community reviews → CTA. */
+/** Home: hero → about → stats → services/works/courses → community reviews → CTA. */
 function HomePage() {
   return (
     <>
@@ -21,7 +20,6 @@ function HomePage() {
       <Services />
       <Works />
       <Courses />
-      <Testimonials />
       <CommunityReviews />
       <Cta />
     </>
