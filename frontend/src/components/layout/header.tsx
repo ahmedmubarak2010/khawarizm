@@ -14,6 +14,7 @@ const linkClass =
 
 function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { pathname, hash } = useLocation();
 
   const isActive = (href: string) => {
@@ -29,6 +30,13 @@ function Header() {
   }, [pathname, hash]);
 
   useEffect(() => {
+    const updateScrollState = () => setScrolled(window.scrollY > 12);
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrollState);
+  }, []);
+
+  useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
@@ -38,8 +46,8 @@ function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-navy/95 text-navy-foreground shadow-lg shadow-navy/10 backdrop-blur-xl">
-      <Container className="flex h-[72px] items-center justify-between gap-3 md:h-20 md:gap-5">
+    <header className={cn("sticky top-0 z-50 border-b text-navy-foreground backdrop-blur-xl transition-[background-color,box-shadow,border-color] duration-300", scrolled ? "border-white/15 bg-navy shadow-xl shadow-black/15" : "border-white/10 bg-navy/95 shadow-lg shadow-navy/10")}>
+      <Container className={cn("flex items-center justify-between gap-3 transition-[height] duration-300 md:gap-5", scrolled ? "h-16 md:h-[72px]" : "h-[72px] md:h-20")}>
         <Logo className="shrink-0 text-white" />
 
         <nav aria-label="التنقل الرئيسي" className="hidden min-w-0 flex-1 justify-center lg:flex">
