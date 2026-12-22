@@ -64,7 +64,7 @@ function CommunityReviews() {
         <SectionHeading
           align="center"
           eyebrow="من مجتمع خوارزم"
-          title="تجارب وآراء الناس"
+          title="آراء وتجارب مجتمع خوارزم"
         />
       </motion.div>
 
