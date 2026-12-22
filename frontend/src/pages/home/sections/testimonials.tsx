@@ -15,17 +15,21 @@ type YouTubeTestimonial = {
 };
 
 const reviewCardVariants: Variants = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 0, y: 24, scale: 0.97, filter: "blur(5px)" },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.4, ease: "easeOut" },
+    scale: 1,
+    filter: "blur(0px)",
+    transition: { duration: 0.55, ease: "easeOut" },
   },
 };
 
 type TestimonialsProps = {
   limit?: number;
 };
+
+const ITEMS_PER_PAGE = 3;
 
 function Testimonials({ limit = 2 }: TestimonialsProps) {
   const [items, setItems] = useState<YouTubeTestimonial[]>([]);
@@ -53,8 +57,11 @@ function Testimonials({ limit = 2 }: TestimonialsProps) {
     return () => controller.abort();
   }, [limit]);
 
-  const pageCount = Math.ceil(items.length / 2);
-  const visibleItems = items.slice(activePage * 2, activePage * 2 + 2);
+  const pageCount = Math.ceil(items.length / ITEMS_PER_PAGE);
+  const visibleItems = items.slice(
+    activePage * ITEMS_PER_PAGE,
+    activePage * ITEMS_PER_PAGE + ITEMS_PER_PAGE,
+  );
 
   const move = (direction: -1 | 1) => {
     if (pageCount < 2) return;
@@ -64,24 +71,24 @@ function Testimonials({ limit = 2 }: TestimonialsProps) {
   if (loading || items.length === 0) return null;
 
   return (
-    <Section tone="background" containerClassName="pt-16 pb-16 md:pt-24 md:pb-20">
-      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+    <Section tone="background" containerClassName="pt-8 pb-10 md:pt-12 md:pb-14">
+      <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <SectionHeading
           align="start"
           eyebrow="آراء وتجارب"
           title="كلام من مجتمع خوارزم"
         />
-        <p className="max-w-xl text-base leading-8 text-muted md:text-left">
+        <p className="max-w-xl text-sm leading-7 text-muted md:max-w-md md:text-left">
           آراء حقيقية من الناس اللي اتعلموا وتفاعلوا معانا، وهنضيف هنا تجارب من
           منصات مختلفة قريبًا.
         </p>
       </div>
 
-      <div className="relative mt-10 md:mt-14">
+      <div className="relative mt-6 md:mt-8">
         <StaggerGrid
           key={activePage}
-          className="grid-cols-1 gap-5 md:grid-cols-2 md:gap-6"
-          viewport={{ once: true, amount: 0.15 }}
+          className="grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-5"
+          viewport={{ once: true, amount: 0.12 }}
         >
           {visibleItems.map((item, index) => (
             <StaggerItem key={item.id} variants={reviewCardVariants}>
@@ -92,19 +99,19 @@ function Testimonials({ limit = 2 }: TestimonialsProps) {
                 role={item.role}
                 avatar={item.avatar}
                 sourceUrl={item.sourceUrl}
-                className="h-full min-h-72 rounded-md border-border bg-surface p-6 shadow-[0_18px_48px_rgba(15,31,69,0.05)] md:p-8"
+                className="h-full min-h-64 rounded-md border-border bg-surface p-5 shadow-[0_14px_36px_rgba(15,31,69,0.05)] transition-shadow duration-300 hover:shadow-[0_20px_44px_rgba(15,31,69,0.1)] md:min-h-72 md:p-6"
               />
             </StaggerItem>
           ))}
         </StaggerGrid>
 
         {pageCount > 1 ? (
-          <div className="mt-7 flex items-center justify-center gap-3">
+          <div className="mt-5 flex items-center justify-center gap-3">
             <button
               type="button"
               onClick={() => move(-1)}
               aria-label="التعليق السابق"
-              className="flex size-11 items-center justify-center rounded-full border border-border bg-surface text-navy transition hover:border-gold hover:bg-sand"
+              className="flex size-10 items-center justify-center rounded-full border border-border bg-surface text-navy transition duration-300 hover:-translate-y-0.5 hover:border-gold hover:bg-sand hover:shadow-md active:translate-y-0"
             >
               <ChevronRight className="size-5" />
             </button>
@@ -115,7 +122,7 @@ function Testimonials({ limit = 2 }: TestimonialsProps) {
               type="button"
               onClick={() => move(1)}
               aria-label="التعليق التالي"
-              className="flex size-11 items-center justify-center rounded-full border border-border bg-surface text-navy transition hover:border-gold hover:bg-sand"
+              className="flex size-10 items-center justify-center rounded-full border border-border bg-surface text-navy transition duration-300 hover:-translate-y-0.5 hover:border-gold hover:bg-sand hover:shadow-md active:translate-y-0"
             >
               <ChevronLeft className="size-5" />
             </button>
