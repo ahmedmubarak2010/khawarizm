@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type FocusEvent, type FormEvent } from "react";
+import { useCallback, useRef, useState, type FocusEvent, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowLeft,
@@ -125,12 +125,6 @@ function ContactPage() {
       formRef.current?.querySelector<HTMLElement>("input:not([type='hidden']), select, textarea")?.focus();
     }, 0);
   }, []);
-
-  useEffect(() => {
-    if (status !== "success") return;
-    const timer = window.setTimeout(closeSuccess, 3000);
-    return () => window.clearTimeout(timer);
-  }, [status, closeSuccess]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
