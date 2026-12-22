@@ -130,7 +130,7 @@ function Hero({ images = HERO_IMAGES }: { images?: HeroImages }) {
           </motion.p>
           <motion.h1
             variants={fadeUpItem}
-            className="font-display text-[44px] font-extrabold leading-15 text-white md:text-[72px] md:leading-23"
+            className="max-w-full text-balance font-display text-[clamp(2.25rem,7.5vw,3rem)] font-extrabold leading-[1.3] text-white sm:text-[3.25rem] md:text-[72px] md:leading-23"
           >
             نبني مستقبلك التقني
           </motion.h1>
@@ -143,7 +143,7 @@ function Hero({ images = HERO_IMAGES }: { images?: HeroImages }) {
           </motion.p>
           <motion.div
             variants={fadeUpItem}
-            className="mt-2 flex flex-col items-start gap-4 md:mt-4 md:flex-row md:items-center"
+            className="mt-2 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4 md:mt-4"
           >
             <a
               href={HOME_ANCHORS.courses}
