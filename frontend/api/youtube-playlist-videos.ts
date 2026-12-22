@@ -23,7 +23,7 @@ function send(res: ApiResponse, status: number, payload: unknown) {
   res.end(JSON.stringify(payload));
 }
 
-/** Returns the public episodes in the Khawarizm Go course playlist, in playlist order. */
+/** Returns the public episodes in the Khawarizm Go course playlist, in chronological order, oldest first. */
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (req.method !== "GET") {
     res.setHeader("Allow", "GET");
@@ -76,7 +76,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       pageToken = data.nextPageToken;
     } while (pageToken);
 
-    return send(res, 200, { items });
+    return send(res, 200, { items: items.reverse() });
   } catch {
     return send(res, 502, { error: "YouTube playlist could not be loaded." });
   }
