@@ -188,3 +188,27 @@
     }
   }
 }
+
+/* Khawarizm brand-matched scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--app-brand) var(--app-bg);
+}
+
+html::-webkit-scrollbar {
+  width: 9px;
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--app-bg);
+}
+
+html::-webkit-scrollbar-thumb {
+  background: var(--app-brand);
+  border: 2px solid var(--app-bg);
+  border-radius: 999px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--app-brand-hover);
+}
